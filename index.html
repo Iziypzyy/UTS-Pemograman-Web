@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="id" data-bs-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portofolio | Akhmad Zifa Al-Fatih</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { accent: '#ff7a00' },
+            fontFamily: { display: ['Anton','Inter','system-ui','sans-serif'] }
+          }
+        }
+      }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Anton&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles should be last to control overrides -->
+    <link rel="stylesheet" href="./style.css" />
+
+    <!-- Overrides & additions to meet new requirements -->
+    <style>
+      /* Hero right split background that blends with section but different color */
+      .hero { position: relative; }
+      .hero-grid{ gap:0 !important; position:relative; }
+      .hero-grid::after{ content:""; position:absolute; inset:0; left:55%; background:linear-gradient(180deg, rgba(255,122,0,.16), rgba(255,122,0,.06)); transform:skewX(-10deg); transform-origin:right center; pointer-events:none; }
+      /* Billboard unified look and tilt to the right */
+      .billboard{ border:none !important; border-radius:0 !important; background:transparent !important; }
+      .billboard-list{ transform:rotate(8deg) !important; transform-origin:60% 50%; }
+      .billboard-list li{ color:#ff7a00 !important; text-shadow:0 10px 40px rgba(255,122,0,.35), 0 2px 0 rgba(0,0,0,.35); }
+
+      
+      /* Experience with image support */
+      .timeline .xp{ display:grid; grid-template-columns:120px 1fr; gap:12px; align-items:center }
+      .timeline .xp img{ width:120px; aspect-ratio:4/3; object-fit:cover; border-radius:10px; border:1px solid rgba(255,255,255,.1) }
+
+      /* Projects thumbnails */
+      .card .thumb{ border-radius:10px; overflow:hidden; aspect-ratio:16/9; margin-bottom:10px }
+      .card .thumb img{ width:100%; height:100%; object-fit:cover; transform:scale(1.02); transition:transform .35s ease }
+      .card:hover .thumb img{ transform:scale(1.08) }
+
+      /* Focus styles improvements */
+      a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{ outline:3px solid rgba(255,122,0,.6); outline-offset:2px }
+
+      @media (max-width: 1024px){
+        .hero-grid::after{ left:0; clip-path:polygon(56% 0, 100% 0, 100% 100%, 40% 100%); transform:none }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="visually-hidden-focusable position-absolute m-2 p-2 rounded bg-dark text-white" href="#content">Lewati ke konten</a>
+
+    <!-- Header + Navbar -->
+    <header class="site-header" role="banner">
+      <nav class="site-nav container d-flex align-items-center justify-content-between" aria-label="Navigasi utama">
+        <a class="brand text-decoration-none" href="#home" aria-label="Ke beranda">Portofolio<span class="accent">.</span></a>
+
+        <button class="nav-toggle" aria-expanded="false" aria-controls="navlinks" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <ul id="navlinks" class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experiences">Experiences</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="content" tabindex="-1">
+      <!-- HOME / HERO -->
+      <section id="home" class="section hero" aria-label="Beranda">
+        <div class="hero-grid container">
+          <div class="intro relative" data-reveal>
+            
+            <h1 class="mb-2 pt-4">
+              <span class="eyebrow">Portofolio</span>
+              <span class="title">Akhmad Zifa Al - Fatih</span>
+            </h1>
+            <p class="lead">
+              Mahasiswa Informatika yang aktif dalam berorganisasi, membangun relasi, serta fokus dalam pengembangan dalam profesi FullStack Developer
+            </p>
+            <div class="cta d-flex gap-2">
+              <a class="btn primary" href="#projects">Lihat Project</a>
+              <a class="btn primary" href="#contact">Hubungi Saya</a>
+              <a class="btn primary" href="https://drive.google.com/file/d/1zviVbTw7iJPrV-am4Czj8AN18yDZdsRH/view?usp=drive_link">CV</a>
+            </div>
+            <ul class="quick-info list-unstyled mt-3">
+              <li>HTML • CSS • JavaScript • Python • C++</li>
+              <li>Belajar • Berintegritas • Bermoral</li>
+            </ul>
+          </div>
+
+          <!-- Right side big orange billboard unified with background -->
+          <aside class="billboard" aria-label="Highlight karya" data-reveal>
+            <ul class="billboard-list" aria-hidden="true">
+              <li data-year="2025">PROFESIONAL</li>
+              <li data-year="2024">KREATIF</li>
+              <li data-year="2023">AKTIF</li>
+              <li data-year="2022">AMBISIUS</li>
+              <li data-year="2021">FUTURISTIK</li>
+              <li data-year="2020">GROWTH</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="section" aria-label="Tentang Saya">
+        <div class="container">
+          <header class="section-header" data-reveal>
+            <h2>About Me</h2>
+            <p>Mahasiswa Informatika yang senang membangun antarmuka web yang cepat, bersih, dan interaktif.</p>
+          </header>
+          <div class="about-grid">
+            <article class="about-card" data-reveal>
+              <h3>Fokus</h3>
+              <p>Front‑end development berbasis web. Saya memanfaatkan semantik HTML, layout modern CSS (Flex/Grid), dan JavaScript modular.</p>
+            </article>
+            <article class="about-card" data-reveal>
+              <h3>Proses</h3>
+              <p>Mulai dari sketsa, wireframe, hingga high‑fidelity UI. Saya mengutamakan aksesibilitas, performa, dan pengalaman pengguna.</p>
+            </article>
+            <article class="about-card" data-reveal>
+              <h3>Tujuan</h3>
+              <p>Membangun portofolio yang solid dengan dokumentasi rapi serta komponen dapat digunakan ulang.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="section" aria-label="Keterampilan">
+        <div class="container">
+          <header class="section-header" data-reveal>
+            <h2>Keterampilan</h2>
+            <p>Tooling dan teknologi yang saya gunakan, dilengkapi ikon agar lebih informatif.</p>
+          </header>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            <article class="group rounded-xl border border-white/10 bg-white/5 p-4 text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-1" data-reveal>
+              <img class="mx-auto h-12 w-12" alt="HTML5" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"/>
+              <h3 class="mt-3 text-sm text-white/90">HTML5</h3>
+            </article>
+            <article class="group rounded-xl border border-white/10 bg-white/5 p-4 text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-1" data-reveal>
+              <img class="mx-auto h-12 w-12" alt="CSS3" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"/>
+              <h3 class="mt-3 text-sm text-white/90">CSS3</h3>
+            </article>
+            <article class="group rounded-xl border border-white/10 bg-white/5 p-4 text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-1" data-reveal>
+              <img class="mx-auto h-12 w-12" alt="JavaScript" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"/>
+              <h3 class="mt-3 text-sm text-white/90">JavaScript</h3>
+            </article>
+            <article class="group rounded-xl border border-white/10 bg-white/5 p-4 text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-1" data-reveal>
+              <img class="mx-auto h-12 w-12" alt="Bootstrap" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"/>
+              <h3 class="mt-3 text-sm text-white/90">Bootstrap 5</h3>
+            </article>
+            <article class="group rounded-xl border border-white/10 bg-white/5 p-4 text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-1" data-reveal>
+              <img class="mx-auto h-12 w-12" alt="Tailwind" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-plain.svg"/>
+              <h3 class="mt-3 text-sm text-white/90">Tailwind CSS</h3>
+            </article>
+            <article class="group rounded-xl border border-white/10 bg-white/5 p-4 text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-1" data-reveal>
+              <img class="mx-auto h-12 w-12" alt="Git" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"/>
+              <h3 class="mt-3 text-sm text-white/90">Git</h3>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE + CERTIFICATES (with images) -->
+      <section id="experience" class="section" aria-label="Pengalaman dan Sertifikat">
+        <div class="container">
+          <header class="section-header" data-reveal>
+            <h2>Experiences & Certificates</h2>
+            <p>Pengalaman relevan dan sertifikasi yang saya peroleh.</p>
+          </header>
+
+          <div class="row g-4">
+            <!-- Experience Left -->
+            <div class="col-lg-7">
+              <ol class="timeline">
+                <li data-reveal>
+                  <div class="xp">
+                    <div class="cta d-flex gap-2">
+                    <img loading="lazy" src="/img/sertifikat python Akhmad Zifa Al Fatih.pdf.png" alt="Membimbing praktikum web">
+                    <div>
+                      <h3>Sertifikat Kompetensi Kelulusan</h3>
+                      <time>2024</time>
+                      <p>.fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff</p>
+                      <a class="btn primary small-btn" href="https://drive.google.com/file/d/1XaXIqTsqQNpj6kqOhwqahUnuNGQwqd_k/view?usp=drive_link">Sertifikat Python</a>
+                      <style>
+                        .small-btn {
+                          font-size: 12px;     /* ukuran teks lebih kecil */
+                          padding: 4px 8px;    /* ruang dalam tombol lebih rapat */
+                          border-radius: 4px;  /* sudut tombol */
+                        }
+                      </style>
+
+                    </div>
+                  </div>
+                </li>
+                <li data-reveal>
+                  <div class="xp">
+                    <img loading="lazy" src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=600&auto=format&fit=crop" alt="Eksperimen animasi CSS dan JavaScript">
+                    <div>
+                      <h3>Belajar Mandiri Animasi CSS & JS</h3>
+                      <time>2023</time>
+                      <p>Membuat komponen animasi interaktif dan optimasi performa untuk pengalaman pengguna yang halus.</p>
+                    </div>
+                  </div>
+                </li>
+                <li data-reveal>
+                  <div class="xp">
+                    <img loading="lazy" src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=600&auto=format&fit=crop" alt="Kontribusi open source">
+                    <div>
+                      <h3>Hacktoberfest Contributor</h3>
+                      <time>2022</time>
+                      <p>Kontribusi pada proyek open source, memperbaiki UI dan dokumentasi serta meningkatkan aksesibilitas.</p>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Certificates Right -->
+            <aside class="col-lg-5" aria-label="Sertifikat">
+              <div class="d-grid gap-3">
+                <div class="card border-0 shadow-sm overflow-hidden position-relative" data-reveal>
+                  <div class="position-absolute top-0 end-0 m-2 px-2 py-1 rounded fw-bold text-dark" style="background:linear-gradient(90deg,#ffb777,#ff7a00)">Verified</div>
+                  <div class="card-body bg-white/5">
+                    <div class="d-flex align-items-center gap-3">
+                      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS" width="36" height="36">
+                      <div>
+                        <h3 class="h6 m-0">JavaScript Essentials</h3>
+                        <small class="text-muted">ID Sertifikat: JS-001 • 2024</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card border-0 shadow-sm overflow-hidden position-relative" data-reveal>
+                  <div class="position-absolute top-0 end-0 m-2 px-2 py-1 rounded fw-bold text-dark" style="background:linear-gradient(90deg,#b1e3ff,#62b4ff)">Completed</div>
+                  <div class="card-body bg-white/5">
+                    <div class="d-flex align-items-center gap-3">
+                      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap" width="36" height="36">
+                      <div>
+                        <h3 class="h6 m-0">Bootstrap Responsive UI</h3>
+                        <small class="text-muted">ID Sertifikat: BS-010 • 2023</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card border-0 shadow-sm overflow-hidden position-relative" data-reveal>
+                  <div class="position-absolute top-0 end-0 m-2 px-2 py-1 rounded fw-bold text-dark" style="background:linear-gradient(90deg,#c7f9cc,#34d399)">Honor</div>
+                  <div class="card-body bg-white/5">
+                    <div class="d-flex align-items-center gap-3">
+                      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-plain.svg" alt="Tailwind" width="36" height="36">
+                      <div>
+                        <h3 class="h6 m-0">Tailwind Utility‑First</h3>
+                        <small class="text-muted">ID Sertifikat: TW-007 • 2023</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS with thumbnails -->
+      <section id="projects" class="section" aria-label="Proyek">
+        <div class="container">
+          <header class="section-header" data-reveal>
+            <h2>Projects</h2>
+            <p>Kumpulan karya dan eksperimen front‑end.</p>
+          </header>
+          <div class="projects-grid">
+            <a class="card" href="#" data-reveal>
+              <div class="card-body">
+                <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?q=80&w=800&auto=format&fit=crop" alt="Landing page animatif"></div>
+                <h3>Landing Page Animatif</h3>
+                <p>Hero terinspirasi tipografi besar dan parallax. Fokus pada tipografi display dan transisi halus.</p>
+              </div>
+            </a>
+            <a class="card" href="#" data-reveal>
+              <div class="card-body">
+                <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800&auto=format&fit=crop" alt="Galeri grid"></div>
+                <h3>Galeri CSS Grid</h3>
+                <p>Layout responsif dengan hover halus dan keyboard navigation yang accessible.</p>
+              </div>
+            </a>
+            <a class="card" href="#" data-reveal>
+              <div class="card-body">
+                <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1505685296765-3a2736de412f?q=80&w=800&auto=format&fit=crop" alt="Komponen UI mikro"></div>
+                <h3>Komponen UI Mikro</h3>
+                <p>Tooltip, modal, dan toast tanpa framework, fokus pada ARIA dan UX.</p>
+              </div>
+            </a>
+            <a class="card" href="#" data-reveal>
+              <div class="card-body">
+                <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=800&auto=format&fit=crop" alt="Form interaktif"></div>
+                <h3>Form Interaktif</h3>
+                <p>Validasi real‑time, states error yang jelas, dan animasi input yang subtle.</p>
+              </div>
+            </a>
+            <a class="card" href="#" data-reveal>
+              <div class="card-body">
+                <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="Dashboard mini"></div>
+                <h3>Dashboard Mini</h3>
+                <p>Kartu statistik dengan transisi 3D dan fokus pada hierarchy informasi.</p>
+              </div>
+            </a>
+            <a class="card" href="#" data-reveal>
+              <div class="card-body">
+                <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop" alt="Canvas partikel"></div>
+                <h3>Canvas Partikel</h3>
+                <p>Efek partikel ringan mengikuti kursor, tetap hemat baterai.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section" aria-label="Contact">
+        <div class="container">
+          <header class="section-header" data-reveal>
+            <h2>Contact</h2>
+            <p>Ingin berdiskusi atau kolaborasi? Silakan kirim pesan.</p>
+          </header>
+
+          <div class="contact-grid">
+            <form class="contact-form" action="#" method="post" novalidate data-reveal>
+              <div class="row">
+                <label>
+                  <span>Nama</span>
+                  <input name="name" type="text" placeholder="Nama lengkap" required />
+                </label>
+                <label>
+                  <span>Email</span>
+                  <input name="email" type="email" placeholder="alamat@email.com" required />
+                </label>
+              </div>
+              <label class="full">
+                <span>Pesan</span>
+                <textarea name="message" rows="5" placeholder="Tulis pesanmu di sini" required></textarea>
+              </label>
+              <button class="btn primary w-full" type="submit">Kirim</button>
+            </form>
+
+            <aside class="contact-info" data-reveal>
+              <h3>Info</h3>
+              <address>
+                <p>Email: <a href=":zifaalfatih@gmail.com">zifaalfatih@gmail.com</a></p>
+                <p>Lokasi: Samarinda, Indonesia</p>
+              </address>
+              <ul class="social">
+                <li><a href="#">LinkedIn</a></li>
+                <li><a href="https://www.instagram.com/alf.ahmdzfa/">Instagram</a></li>
+                <li><a href="https://github.com/Iziypzyy">GitHub</a></li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <small>© <span id="year"></span> Portofolio Mahasiswa Informatika.</small>
+    </footer>
+
+    <!-- Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Scripts -->
+    <script src="./script.js" defer></script>
+  </body>
+</html>
