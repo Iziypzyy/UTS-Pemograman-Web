@@ -84,3 +84,60 @@ form?.addEventListener('submit', (e) => {
     alert(`Terima kasih, ${data.name || 'teman'}! Pesanmu sudah tercatat.`);
   }, 800);
 });
+
+// Splash Logic
+(function () {
+  const splash = document.getElementById('splash');
+  const video = document.getElementById('splash-video');
+  const btn = document.getElementById('splash-skip');
+  const music = document.getElementById('bg-music');
+  const playToggle = document.getElementById('play-toggle');
+
+  // langsung nyalain musik saat splash dimulai
+  if (music) {
+    music.muted = false;
+    music.play().catch(() => {});
+  }
+
+  const hideSplash = () => {
+    splash?.classList.add('hide');
+    // ❌ jangan pause musik di sini
+  };
+
+  btn?.addEventListener('click', hideSplash);
+
+  let timer = setTimeout(hideSplash, 10000);
+
+  if (video) {
+    video.addEventListener(
+      'ended',
+      () => {
+        clearTimeout(timer);
+        hideSplash();
+      },
+      { once: true }
+    );
+  }
+
+  // tombol manual play/pause
+  if (music && playToggle) {
+    playToggle.addEventListener('click', () => {
+      if (music.paused) {
+        music.play();
+        playToggle.textContent = '⏸ Pause Backsound';
+      } else {
+        music.pause();
+        playToggle.textContent = '🎵 Play Backsound';
+      }
+    });
+
+    // sinkronisasi teks tombol kalau user control via UI lain
+    music.addEventListener('play', () => {
+      playToggle.textContent = '⏸ Pause Backsound';
+    });
+    music.addEventListener('pause', () => {
+      playToggle.textContent = '🎵 Play Backsound';
+    });
+  }
+})();
+
